@@ -42,33 +42,74 @@ router.get("/verify-2fa", comprobarPendiente, (req, res) => {
     <html lang="es">
     <head>
       <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport"
+            content="width=device-width, initial-scale=1">
       <title>Verificación 2FA | SecureAccess</title>
+      <link rel="stylesheet" href="/styles.css">
     </head>
     <body>
-      <h1>SecureAccess 2FA</h1>
-      <h2>Verifica tu identidad</h2>
+      <main class="container">
+        <section class="card">
 
-      <p>Introduce los seis dígitos de Google Authenticator.</p>
+          <div class="brand">
+            <div class="brand-icon">◇</div>
+            <h1>SecureAccess 2FA</h1>
+            <p>Verificación de identidad</p>
+          </div>
 
-      <form action="/verify-2fa" method="POST">
-        <input type="hidden" name="_csrf"
-               value="${req.session.verifyCsrf}">
+          <h2>Segundo factor de autenticación</h2>
 
-        <input type="text"
-               name="codigo"
-               inputmode="numeric"
-               autocomplete="one-time-code"
-               pattern="[0-9]{6}"
-               maxlength="6"
-               required>
+          <p>
+            Abre Google Authenticator e introduce
+            el código temporal de seis dígitos.
+          </p>
 
-        <button type="submit">Verificar y acceder</button>
-      </form>
+          <div class="status">
+            Primer factor verificado correctamente
+          </div>
+
+          <form action="/verify-2fa" method="POST">
+            <input
+              type="hidden"
+              name="_csrf"
+              value="${req.session.verifyCsrf}"
+            >
+
+            <label for="codigo">
+              Código de verificación
+            </label>
+
+            <input
+              id="codigo"
+              type="text"
+              name="codigo"
+              placeholder="000000"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              required
+            >
+
+            <button type="submit">
+              Verificar y acceder
+            </button>
+          </form>
+
+          <p class="footer-text">
+            Los códigos cambian cada 30 segundos.
+          </p>
+
+        </section>
+
+        <p class="footer-text">
+          SecureAccess © 2026 | Acceso protegido
+        </p>
+      </main>
     </body>
     </html>
   `);
-});
+}); // Aquí estaba el cierre que faltaba.
 
 // Validar el código e iniciar sesión completamente.
 router.post("/verify-2fa", comprobarPendiente, async (req, res, next) => {
